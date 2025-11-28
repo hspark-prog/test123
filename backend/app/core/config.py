@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import Optional
+from typing import Optional, List
 
 
 class Settings(BaseSettings):
@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
 
     # CORS Settings
-    BACKEND_CORS_ORIGINS: list = ["http://localhost:3000", "http://localhost:5173"]
+    BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173"]
 
     # AI Model Settings
     ANTHROPIC_API_KEY: Optional[str] = None
@@ -25,8 +25,8 @@ class Settings(BaseSettings):
 
     # Image Processing
     MAX_IMAGE_SIZE: int = 5 * 1024 * 1024  # 5MB
-    TARGET_IMAGE_SIZE: tuple = (512, 512)
-    ALLOWED_EXTENSIONS: set = {"jpg", "jpeg", "png"}
+    TARGET_IMAGE_SIZE: tuple[int, int] = (512, 512)
+    ALLOWED_EXTENSIONS: set[str] = {"jpg", "jpeg", "png"}
 
     # Thresholds
     HIGH_RISK_THRESHOLD: float = 70.0
