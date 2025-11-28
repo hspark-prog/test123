@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-700 hover:bg-gray-300;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+  }
+
+  .risk-badge {
+    @apply px-4 py-2 rounded-full font-bold text-lg;
+  }
+
+  .risk-badge-high {
+    @apply bg-red-100 text-red-800 border-2 border-red-300;
+  }
+
+  .risk-badge-medium {
+    @apply bg-yellow-100 text-yellow-800 border-2 border-yellow-300;
+  }
+
+  .risk-badge-low {
+    @apply bg-green-100 text-green-800 border-2 border-green-300;
+  }
+}
